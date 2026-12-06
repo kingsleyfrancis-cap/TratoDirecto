@@ -1,0 +1,939 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    /* Deep charcoal for text */
+    --foreground: 120 3% 12%; /* #20201E */
+    /* Off-white surfaces */
+    --card: 204 22% 95%; /* #F1F4F6 */
+    --card-foreground: 120 3% 12%;
+    --popover: 204 22% 95%;
+    --popover-foreground: 120 3% 12%;
+    /* Light mint green as primary accent */
+    --primary: 134 65% 79%; /* #A5ECB5 */
+    --primary-foreground: 0 0% 100%;
+    /* Muted forest green as secondary */
+    --secondary: 131 11% 31%; /* #465749 */
+    --secondary-foreground: 0 0% 100%;
+    /* Muted/off surfaces and text */
+    --muted: 204 22% 95%; /* #F1F4F6 */
+    --muted-foreground: 131 11% 40%;
+    /* Soft sage green as accent */
+    --accent: 138 14% 51%; /* #70927A */
+    --accent-foreground: 0 0% 100%;
+    /* Keep destructive as-is */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    /* Neutral greenish border/input tones */
+    --border: 131 10% 35%;
+    --input: 204 22% 95%;
+    /* Rings use primary accent */
+    --ring: 134 65% 79%;
+    --chart-1: 158 64% 52%;
+    --chart-2: 160 84% 39%;
+    --chart-3: 161 94% 30%;
+    --chart-4: 163 94% 24%;
+    --chart-5: 164 86% 16%;
+    --radius: 0.75rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 1.5%; /* Much darker background */
+    --foreground: 204 22% 95%; /* #F1F4F6 */
+    --card: 120 3% 4%; /* Much darker cards */
+    --card-foreground: 204 22% 95%;
+    --popover: 120 3% 4%;
+    --popover-foreground: 204 22% 95%;
+    --primary: 134 65% 79%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 120 3% 12%; /* #20201E */
+    --secondary-foreground: 204 22% 95%;
+    --muted: 120 3% 12%;
+    --muted-foreground: 138 14% 70%;
+    --accent: 120 3% 12%;
+    --accent-foreground: 204 22% 95%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 131 10% 25%;
+    --input: 120 3% 12%;
+    --ring: 134 65% 79%;
+    --chart-1: 158 64% 52%;
+    --chart-2: 160 84% 39%;
+    --chart-3: 161 94% 30%;
+    --chart-4: 163 94% 24%;
+    --chart-5: 164 86% 16%;
+    --sidebar-background: 240 5.9% 10%; /* #141514 */
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Supabase-inspired Glassmorphism Effects */
+.glass-card {
+  @apply backdrop-blur-md bg-white/10 border border-white/20 shadow-2xl;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.05)
+  );
+}
+
+.dark .glass-card {
+  @apply bg-emerald-500/5 border-emerald-500/20;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.1),
+    rgba(16, 185, 129, 0.05)
+  );
+}
+
+.card {
+  @apply backdrop-blur-sm bg-white/80 border border-white/40 shadow-xl rounded-xl;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.8),
+    rgba(255, 255, 255, 0.6)
+  );
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+  @apply shadow-2xl transform scale-[1.02];
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.7)
+  );
+}
+
+.dark .card {
+  @apply border-emerald-500/30;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.08),
+    rgba(16, 185, 129, 0.03)
+  );
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(16, 185, 129, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.dark .card:hover {
+  @apply border-emerald-500/50;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.15),
+    rgba(16, 185, 129, 0.08)
+  );
+  backdrop-filter: blur(24px);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(16, 185, 129, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 30px rgba(16, 185, 129, 0.1);
+}
+
+.feature-card {
+  @apply backdrop-blur-md bg-white/10 border border-white/20 shadow-2xl rounded-2xl p-8;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.05)
+  );
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.feature-card:hover {
+  @apply transform shadow-emerald-500/20;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15),
+    rgba(255, 255, 255, 0.08)
+  );
+}
+
+.dark .feature-card {
+  @apply border-emerald-500/25;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.06),
+    rgba(16, 185, 129, 0.02)
+  );
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(16, 185, 129, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.dark .feature-card:hover {
+  @apply border-emerald-500/40 shadow-emerald-500/20;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.12),
+    rgba(16, 185, 129, 0.04)
+  );
+  backdrop-filter: blur(24px);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(16, 185, 129, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 25px rgba(16, 185, 129, 0.08);
+}
+
+/* Darker Glass-morphism Card Style */
+.feature-card-dark {
+  @apply backdrop-blur-xl bg-black/20 border border-white/30 shadow-2xl rounded-2xl;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.15));
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.feature-card-dark:hover {
+  @apply transform;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.25));
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.dark .feature-card-dark {
+  @apply backdrop-blur-xl bg-black/40 border border-white/40;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.25));
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.dark .feature-card-dark:hover {
+  @apply transform;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.35));
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+.nav-card {
+  @apply backdrop-blur-xl bg-white/90 border border-white/40 shadow-lg rounded-xl;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.7)
+  );
+  transition: all 0.3s ease;
+}
+
+.dark .nav-card {
+  @apply border-emerald-500/30;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.1),
+    rgba(16, 185, 129, 0.05)
+  );
+}
+
+/* Emerald Gradient Text Effects */
+.text-emerald-gradient {
+  @apply bg-gradient-to-r from-emerald-400 to-emerald-600 bg-clip-text text-transparent;
+  text-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+}
+
+.dark .text-emerald-gradient {
+  @apply bg-gradient-to-r from-emerald-300 to-emerald-500 bg-clip-text text-transparent;
+  text-shadow: 0 0 40px rgba(16, 185, 129, 0.5);
+}
+
+.text-hero-gradient {
+  @apply bg-gradient-to-r from-emerald-400 via-emerald-500 to-emerald-600 bg-clip-text text-transparent;
+  text-shadow: 0 0 50px rgba(16, 185, 129, 0.4);
+}
+
+.dark .text-hero-gradient {
+  @apply bg-gradient-to-r from-emerald-300 via-emerald-400 to-emerald-500 bg-clip-text text-transparent;
+  text-shadow: 0 0 60px rgba(16, 185, 129, 0.6);
+}
+
+/* Button Styles */
+.btn-emerald {
+  @apply bg-emerald-500 text-white border border-emerald-500 rounded-lg px-6 py-3 font-medium;
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-emerald:hover {
+  @apply transform scale-105;
+  background: linear-gradient(135deg, #059669, #047857);
+  box-shadow:
+    0 8px 25px rgba(16, 185, 129, 0.4),
+    0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+.btn-emerald:active {
+  @apply transform scale-95;
+}
+
+.btn-emerald-outline {
+  @apply bg-transparent text-emerald-500 border border-emerald-500 rounded-lg px-6 py-3 font-medium;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.1),
+    rgba(16, 185, 129, 0.05)
+  );
+  transition: all 0.3s ease;
+}
+
+.btn-emerald-outline:hover {
+  @apply bg-emerald-500 text-white transform scale-105;
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+}
+
+/* Input Styles */
+.input-glass {
+  @apply backdrop-blur-sm bg-white/80 border border-white/30 rounded-lg px-4 py-3;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.8),
+    rgba(255, 255, 255, 0.6)
+  );
+  transition: all 0.3s ease;
+}
+
+.input-glass:focus {
+  @apply outline-none border-emerald-500 shadow-lg;
+  box-shadow:
+    0 0 0 3px rgba(16, 185, 129, 0.2),
+    0 4px 12px rgba(16, 185, 129, 0.1);
+}
+
+.dark .input-glass {
+  @apply border-emerald-500/30;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.1),
+    rgba(16, 185, 129, 0.05)
+  );
+}
+
+.dark .input-glass:focus {
+  @apply border-emerald-400;
+  box-shadow:
+    0 0 0 3px rgba(16, 185, 129, 0.3),
+    0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+/* Code Block Styles */
+.code-block {
+  @apply backdrop-blur-sm bg-gray-900/90 border border-gray-700/50 rounded-lg p-4 font-mono text-sm;
+  background: linear-gradient(
+    135deg,
+    rgba(17, 24, 39, 0.9),
+    rgba(17, 24, 39, 0.8)
+  );
+}
+
+.dark .code-block {
+  @apply border-emerald-500/20;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.1),
+    rgba(16, 185, 129, 0.05)
+  );
+}
+
+/* Background Effects */
+.bg-emerald-pattern {
+  background-color: hsl(var(--background));
+  /* biome-ignore lint/suspicious/noShorthandPropertyOverrides: intentional use of background shorthand */
+  background:
+    radial-gradient(
+      circle at 20% 50%,
+      rgba(16, 185, 129, 0.1) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(16, 185, 129, 0.1) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 40% 80%,
+      rgba(16, 185, 129, 0.1) 0%,
+      transparent 50%
+    );
+}
+
+.dark .bg-emerald-pattern {
+  background:
+    radial-gradient(
+      circle at 20% 50%,
+      rgba(16, 185, 129, 0.08) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(16, 185, 129, 0.06) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      circle at 40% 80%,
+      rgba(16, 185, 129, 0.05) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(5, 15, 10, 0.95) 50%,
+      rgba(0, 0, 0, 0.9) 100%
+    );
+}
+
+/* Glow Effects */
+.glow-emerald {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+.glow-emerald-strong {
+  box-shadow:
+    0 0 30px rgba(16, 185, 129, 0.5),
+    0 0 60px rgba(16, 185, 129, 0.3);
+}
+
+.glow-emerald-pulse {
+  animation: emerald-pulse 2s infinite;
+}
+
+@keyframes emerald-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 30px rgba(16, 185, 129, 0.5),
+      0 0 60px rgba(16, 185, 129, 0.3);
+  }
+}
+
+/* Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes waitlist-gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-gradient-shift {
+  animation: gradient-shift 4s ease infinite;
+  background-size: 200% 200%;
+}
+
+/* 3D Effects */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #10b981;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #059669;
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar-thumb {
+  background: #10b981;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #34d399;
+}
+
+/* Modern Button Styles */
+.btn-primary {
+  @apply relative px-6 py-6 text-white rounded-lg transition-all duration-300 ease-out;
+  font-family: "Plus Jakarta Sans", "Clash Display", sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, #10b981, #059669, #047857);
+  background-size: 200% 200%;
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  box-shadow:
+    0 6px 20px rgba(16, 185, 129, 0.4),
+    0 0 0 1px rgba(16, 185, 129, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  animation: gradient-shift 3s ease infinite;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  transition: left 0.8s ease;
+}
+
+.btn-primary:hover::after {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 25px rgba(16, 185, 129, 0.4),
+    0 0 0 1px rgba(16, 185, 129, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 0 30px rgba(16, 185, 129, 0.2);
+  background-position: 100% 100%;
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow:
+    0 2px 8px rgba(16, 185, 129, 0.3),
+    0 0 0 1px rgba(16, 185, 129, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), transparent);
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.btn-primary:hover::before {
+  opacity: 0.7;
+}
+
+/* Secondary Button Style */
+.btn-secondary {
+  @apply relative px-7 py-4 rounded-lg transition-all duration-300 ease-out;
+  font-family: "Plus Jakarta Sans", "Clash Display", sans-serif;
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  background: rgba(16, 185, 129, 0.05);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: rgb(16, 185, 129);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(16, 185, 129, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.btn-secondary:hover {
+  background: rgba(16, 185, 129, 0.1);
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(16, 185, 129, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 25px rgba(16, 185, 129, 0.1);
+}
+
+/* Hero Decorative Elements */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-shape {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.1),
+    rgba(16, 185, 129, 0.05)
+  );
+  backdrop-filter: blur(20px);
+  animation: float 6s ease-in-out infinite;
+  z-index: 0;
+}
+
+.hero-shape-1 {
+  width: 200px;
+  height: 200px;
+  top: 10%;
+  right: 10%;
+  animation-delay: 0s;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.15), transparent 70%);
+}
+
+.hero-shape-2 {
+  width: 150px;
+  height: 150px;
+  bottom: 20%;
+  left: 5%;
+  animation-delay: 2s;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.1), transparent 70%);
+}
+
+.hero-shape-3 {
+  width: 100px;
+  height: 100px;
+  top: 30%;
+  left: 15%;
+  animation-delay: 4s;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.12), transparent 70%);
+}
+
+.hero-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.03), transparent 70%);
+  z-index: 0;
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.hero-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: 0;
+  opacity: 0.3;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-20px) rotate(2deg);
+  }
+  66% {
+    transform: translateY(10px) rotate(-1deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* Waitlist Button - Completely Independent */
+.btn-waitlist {
+  position: relative;
+  padding: 1.5rem 1.5rem;
+  color: white;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease-out;
+  font-family: "Plus Jakarta Sans", "Clash Display", sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow:
+    0 6px 20px rgba(255, 255, 255, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+}
+
+.btn-waitlist::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  transition: left 0.8s ease;
+}
+
+.btn-waitlist:hover::after {
+  left: 100%;
+}
+
+.btn-waitlist:hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    0 8px 25px rgba(255, 255, 255, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 0 30px rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.btn-waitlist:active {
+  transform: translateY(-1px) !important;
+  box-shadow:
+    0 4px 15px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Hide scrollbar for specific elements */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* StellarWalletsKit Modal Fixes */
+/* Target any modal/dialog that might be from StellarWalletsKit */
+/* Use very high z-index to ensure it's above all dashboard content */
+div[role="dialog"]:not([data-slot]),
+div[class*="modal"]:not([data-slot]),
+div[class*="Modal"]:not([data-slot]),
+div[id*="stellar"],
+div[id*="wallet"],
+/* More specific selectors for StellarWalletsKit */
+body > div[role="dialog"],
+body > div[class*="modal"],
+/* Target portal containers that might contain the modal */
+  #root
+  > div[role="dialog"],
+#__next > div[role="dialog"],
+body > div:last-child[role="dialog"] {
+  z-index: 99999 !important;
+  position: fixed !important;
+  isolation: isolate !important;
+}
+
+/* Fix scrolling in modal content - target common modal structures */
+div[role="dialog"]:not([data-slot]) > div,
+div[class*="modal"]:not([data-slot]) > div,
+div[class*="Modal"]:not([data-slot]) > div {
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  z-index: 99999 !important;
+  position: relative !important;
+}
+
+/* Fix for wallet list/options containers */
+div[role="dialog"]:not([data-slot]) ul,
+div[role="dialog"]:not([data-slot]) [class*="list"],
+div[role="dialog"]:not([data-slot]) [class*="options"],
+div[class*="modal"]:not([data-slot]) ul,
+div[class*="modal"]:not([data-slot]) [class*="list"] {
+  max-height: 60vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+}
+
+/* Ensure all buttons in modal are clickable */
+div[role="dialog"]:not([data-slot]) button,
+div[class*="modal"]:not([data-slot]) button {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 100000 !important;
+  position: relative !important;
+}
+
+/* Ensure modal overlay/backdrop has proper z-index */
+div[class*="overlay"]:not([data-slot]),
+div[class*="backdrop"]:not([data-slot]),
+div[class*="Overlay"]:not([data-slot]),
+body > div[class*="overlay"],
+body > div[class*="backdrop"],
+/* Target any backdrop that might be from StellarWalletsKit */
+body > div[class*="overlay"]:last-child,
+body > div[class*="backdrop"]:last-child {
+  z-index: 99998 !important;
+  position: fixed !important;
+  isolation: isolate !important;
+}
+
+/* Prevent body scroll when modal is open */
+body.stellar-wallets-kit-modal-open {
+  overflow: hidden !important;
+  position: fixed !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Ensure dashboard content stays below modal */
+body.stellar-wallets-kit-modal-open [data-slot],
+body.stellar-wallets-kit-modal-open .tabs,
+body.stellar-wallets-kit-modal-open [role="tablist"],
+body.stellar-wallets-kit-modal-open [role="tabpanel"] {
+  z-index: 1 !important;
+  position: relative !important;
+}
+
+/* Additional fix for mobile devices */
+@media (max-width: 768px) {
+  div[role="dialog"],
+  div[class*="modal"] {
+    max-height: 95vh !important;
+  }
+
+  div[role="dialog"] > div,
+  div[class*="modal"] > div {
+    max-height: 95vh !important;
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": ["**/.env.*local"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": [".next/**", "!.next/cache/**", "dist/**"],
+      "env": [
+        "POSTGRES_URL",
+        "POSTGRES_USER",
+        "POSTGRES_PASSWORD",
+        "POSTGRES_HOST",
+        "POSTGRES_DATABASE",
+        "SUPABASE_SERVICE_ROLE_KEY",
+        "SUPABASE_JWT_SECRET",
+        "SUPABASE_URL",
+        "INTERNAL_API_KEY",
+        "CORS_ORIGINS",
+        "TRUST_PROXY_HOPS",
+        "PORT",
+        "NODE_ENV"
+      ]
+    },
+    "lint": {
+      "dependsOn": ["^lint"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "clean": {
+      "cache": false
+    },
+    "type-check": {
+      "dependsOn": ["^build", "^type-check"]
+    },
+    "biome:check": {
+      "dependsOn": ["^biome:check"]
+    },
+    "biome:format": {
+      "dependsOn": ["^biome:format"]
+    },
+    "biome:fix": {
+      "dependsOn": ["^biome:fix"]
+    }
+  }
+} 
